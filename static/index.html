@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineRank — Bollywood Movie Rating Predictor</title>
+  <meta name="description" content="Predict IMDB ratings for Indian movies using Machine Learning. Powered by Bayesian encoding and Gradient Boosting." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Our stylesheet -->
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- Projector flicker -->
+<div id="flicker" aria-hidden="true"></div>
+
+<!-- Floating particles -->
+<div id="particles" aria-hidden="true"></div>
+
+<!-- Toast container -->
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<div class="wrap">
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="badge">🎬 AI-Powered Cinema Intelligence</div>
+    <h1>CineRank</h1>
+    <p>Bollywood Movie Rating Predictor &middot; Powered by Machine Learning</p>
+    <div class="hdr-line"></div>
+  </header>
+
+  <!-- ── Two-panel grid ── -->
+  <main class="grid">
+
+    <!-- LEFT: Input Form -->
+    <section class="card form-card" id="form-card" aria-label="Movie input form">
+
+      <!-- Clapperboard stripe -->
+      <div class="clapper" id="clapper">
+        <div class="clapper-lbl">Scene Details</div>
+        <div class="clapper-r">TAKE ONE<br>ROLL CAM</div>
+      </div>
+
+      <div class="card-body">
+
+        <!-- Genre -->
+        <div class="fg">
+          <label for="genre">Genre</label>
+          <div class="sel-wrap">
+            <select id="genre">
+              <option value="Action">Action</option>
+              <option value="Biography">Biography</option>
+              <option value="Comedy" selected>Comedy</option>
+              <option value="Crime">Crime</option>
+              <option value="Drama">Drama</option>
+              <option value="Horror">Horror</option>
+              <option value="Musical">Musical</option>
+              <option value="Romance">Romance</option>
+              <option value="Thriller">Thriller</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Director -->
+        <div class="fg">
+          <label for="director">Director</label>
+          <input
+            type="text" id="director" list="dir-list"
+            placeholder="e.g. Rajkumar Hirani"
+            value="Rajkumar Hirani" autocomplete="off"
+          />
+          <datalist id="dir-list">
+            <option value="Rajkumar Hirani">
+            <option value="Nitesh Tiwari">
+            <option value="Anurag Kashyap">
+            <option value="Zoya Akhtar">
+            <option value="Sanjay Leela Bhansali">
+            <option value="Ashutosh Gowariker">
+            <option value="Farhan Akhtar">
+            <option value="Aditya Chopra">
+            <option value="Karan Johar">
+            <option value="Imtiaz Ali">
+            <option value="Mani Ratnam">
+            <option value="S. S. Rajamouli">
+            <option value="Priyadarshan">
+            <option value="Ramesh Sippy">
+            <option value="David Dhawan">
+          </datalist>
+        </div>
+
+        <!-- Lead Actor -->
+        <div class="fg">
+          <label for="actor">Lead Actor</label>
+          <input
+            type="text" id="actor" list="act-list"
+            placeholder="e.g. Aamir Khan"
+            value="Aamir Khan" autocomplete="off"
+          />
+          <datalist id="act-list">
+            <option value="Aamir Khan">
+            <option value="Shah Rukh Khan">
+            <option value="Amitabh Bachchan">
+            <option value="Salman Khan">
+            <option value="Hrithik Roshan">
+            <option value="Ranbir Kapoor">
+            <option value="Ranveer Singh">
+            <option value="Deepika Padukone">
+            <option value="Priyanka Chopra">
+            <option value="Vidya Balan">
+            <option value="Nawazuddin Siddiqui">
+            <option value="Irrfan Khan">
+            <option value="Kangana Ranaut">
+            <option value="Akshay Kumar">
+            <option value="Ajay Devgn">
+          </datalist>
+        </div>
+
+        <!-- Release Year -->
+        <div class="fg">
+          <label for="yr">Release Year</label>
+          <div class="slider-wrap">
+            <span class="sv" id="yr-val">2009</span>
+            <input type="range" id="yr" min="1950" max="2023" value="2009" />
+          </div>
+        </div>
+
+        <!-- Duration -->
+        <div class="fg">
+          <label for="dur">Duration</label>
+          <div class="slider-wrap">
+            <span class="sv" id="dur-val">2h 50m</span>
+            <input type="range" id="dur" min="60" max="220" value="170" />
+          </div>
+        </div>
+
+        <!-- Votes -->
+        <div class="fg">
+          <label for="votes">Audience Votes</label>
+          <div class="votes-row">
+            <input type="number" id="votes" min="0" max="9999999" value="500000" />
+            <div class="vbadge" id="vbadge">500K</div>
+          </div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="btn-row">
+          <button class="btn btn-predict" id="btn-predict">⭐ Predict Rating</button>
+          <button class="btn btn-random"  id="btn-random">🎲 Random</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RIGHT: Prediction result ticket -->
+    <section class="card ticket-card" id="ticket-card" aria-label="Prediction result">
+
+      <div class="ticket-hdr">
+        <div class="ticket-hdr-tag">CINERANK VERDICT</div>
+        <div class="ticket-hdr-title">⭐ Rating Prediction</div>
+      </div>
+
+      <div class="ticket-body" id="ticket-body">
+
+        <!-- Idle -->
+        <div id="idle">
+          <span class="idle-icon">🎥</span>
+          <p class="idle-txt">
+            Fill in the movie details<br>and click
+            <strong>Predict Rating</strong>
+          </p>
+        </div>
+
+        <!-- Skeleton loader -->
+        <div id="skel" aria-busy="true" aria-label="Loading prediction">
+          <div class="sk sk-xl"></div>
+          <div class="sk sk-md"></div>
+          <div class="sk sk-sm"></div>
+          <div class="sk sk-sm"></div>
+          <div class="sk sk-sm"></div>
+        </div>
+
+        <!-- Result -->
+        <div id="result" aria-live="polite">
+
+          <!-- Stars -->
+          <div class="stars" id="stars-row" aria-label="Star rating">
+            <span class="star" aria-hidden="true">⭐</span>
+            <span class="star" aria-hidden="true">⭐</span>
+            <span class="star" aria-hidden="true">⭐</span>
+            <span class="star" aria-hidden="true">⭐</span>
+            <span class="star" aria-hidden="true">⭐</span>
+            <span class="star" aria-hidden="true">⭐</span>
+            <span class="star" aria-hidden="true">⭐</span>
+            <span class="star" aria-hidden="true">⭐</span>
+            <span class="star" aria-hidden="true">⭐</span>
+            <span class="star" aria-hidden="true">⭐</span>
+          </div>
+
+          <!-- Score -->
+          <div class="score">
+            <span class="score-num" id="score-num">7.4</span>
+            <span class="score-den">/ 10</span>
+          </div>
+
+          <!-- Verdict badge -->
+          <div class="verdict-wrap">
+            <span class="verdict" id="verdict-badge">🏆 Masterpiece</span>
+          </div>
+
+          <!-- Confidence range -->
+          <p class="conf">
+            Expected range:
+            <span id="cl-val">—</span> – <span id="ch-val">—</span>
+          </p>
+
+          <hr class="dash" />
+
+          <!-- Feature influences -->
+          <p class="inf-title">Top Feature Influences</p>
+          <div id="infs"></div>
+
+        </div><!-- /result -->
+      </div><!-- /ticket-body -->
+    </section>
+
+  </main><!-- /grid -->
+
+  <!-- ── Model Metrics panel ── -->
+  <section class="metrics-sec" aria-label="Model metrics">
+    <div
+      class="metrics-toggle"
+      id="metrics-toggle"
+      role="button"
+      tabindex="0"
+      aria-expanded="false"
+      aria-controls="metrics-panel"
+    >
+      <div class="mtl" aria-hidden="true"></div>
+      <span class="mtlbl">Model Dashboard</span>
+      <span class="mchev" id="mchev" aria-hidden="true">▾</span>
+      <div class="mtl" aria-hidden="true"></div>
+    </div>
+
+    <div class="metrics-panel" id="metrics-panel" role="region">
+      <div id="metrics-content">
+        <div class="metrics-msg">Loading metrics…</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    CineRank &middot; HistGradientBoosting &middot; Bayesian Encoding
+    &middot; IMDB India Movies Dataset &middot; Built with FastAPI + Vanilla JS
+  </footer>
+
+</div><!-- /wrap -->
+
+<!-- Our JavaScript (deferred, loads after DOM) -->
+<script src="/static/app.js?v=4" defer></script>
+
+</body>
+</html>

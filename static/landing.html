@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineRank - Enter the Cinema</title>
+  <meta name="description" content="Enter CineRank, a movie-themed AI rating predictor." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/landing.css" />
+</head>
+<body>
+  <main class="cinema" id="cinema">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="spotlight spotlight-left" aria-hidden="true"></div>
+    <div class="spotlight spotlight-right" aria-hidden="true"></div>
+
+    <section class="hero" aria-label="CineRank entrance">
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="screen">
+          <div class="screen-glow"></div>
+          <div class="countdown">
+            <span>3</span>
+            <span>2</span>
+            <span>1</span>
+          </div>
+        </div>
+
+        <div class="projector">
+          <div class="reel reel-a"></div>
+          <div class="reel reel-b"></div>
+          <div class="lens"></div>
+          <div class="body-slot"></div>
+        </div>
+
+        <div class="film-ribbon ribbon-a">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="film-ribbon ribbon-b">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="ticket ticket-a">CINE</div>
+        <div class="ticket ticket-b">RANK</div>
+        <div class="clap">
+          <div class="clap-top"></div>
+          <div class="clap-body">TAKE 01</div>
+        </div>
+      </div>
+
+      <div class="copy">
+        <p class="eyebrow">AI Cinema Intelligence</p>
+        <h1>CineRank</h1>
+        <p class="tagline">Step into the prediction room and estimate movie ratings with a trained machine learning model.</p>
+        <button class="enter-btn" id="enter-btn" type="button">
+          <span class="btn-shine"></span>
+          <span>Enter Main Application</span>
+        </button>
+      </div>
+    </section>
+  </main>
+  <script src="/static/landing.js" defer></script>
+</body>
+</html>
