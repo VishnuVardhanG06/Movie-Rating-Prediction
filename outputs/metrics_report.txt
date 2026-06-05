@@ -1,0 +1,60 @@
+============================================================
+  CineRank — Movie Rating Prediction  |  Analysis Report
+============================================================
+
+DATASET SUMMARY
+----------------------------------------
+  Total movies (rated)  : 7,919
+  Training samples      : 6,336
+  Test samples          : 1,583
+  Rating range          : 1.1 – 10.0
+  Mean rating           : 5.8416
+  Std rating            : 1.3818
+  Unique directors      : 3,140
+  Unique actors         : 2,552
+  Unique genres         : 433
+  Year range            : 1917 – 2021
+
+MODEL PERFORMANCE METRICS
+----------------------------------------
+  RMSE                  : 0.9933
+  MAE                   : 0.7534
+  R² Score              : 0.4693  (46.9% variance explained)
+  Within ±1.0 rating    : 72.3%
+  Within ±0.5 rating    : 44.3%
+
+FEATURE IMPORTANCES (Permutation)
+----------------------------------------
+  VotesLog                       +0.32182  ██████████████████████████████
+  Year                           +0.29811  ████████████████████████████
+  DirectorTargetEnc              +0.20245  ███████████████████
+  ActorTargetEnc                 +0.14891  ██████████████
+  GenreTargetEnc                 +0.09886  █████████
+  DirectorStdRating              +0.08902  ████████
+  ActorAvgVotesLog               +0.05524  █████
+  ActorStdRating                 +0.04532  ████
+  GenreVotesLog                  +0.01766  ██
+  ActorMovieCountLog             +0.01354  █
+  Duration                       +0.00550  █
+  DirectorMovieCountLog          +0.00142  
+  IsHighVotes                    +0.00046  
+  Decade                         +0.00000  
+  DurationLog                    +0.00000  
+  VotesSqrt                      +0.00000  
+  DirectorAvgVotesLog            -0.00052  
+
+OUTPUT FILES GENERATED
+----------------------------------------
+  rating_distribution.png
+  actual_vs_predicted.png
+  residuals.png
+  feature_importance.png
+  learning_curve.png
+  genre_analysis.png
+  director_top20.png
+  votes_vs_rating.png
+  year_trend.png
+  correlation_heatmap.png
+  full_report.html
+
+============================================================
